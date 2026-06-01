@@ -5,6 +5,7 @@
 #include "helpers.hpp"
 #include "ball.hpp"
 #include "config.hpp"
+#include "interaction_matrix.hpp"
 
 using namespace std;
 
@@ -12,6 +13,9 @@ int main()
 {
     InitWindow(WIDTH, HEIGHT, "Particle Life");
     SetTargetFPS(60);
+
+    InteractionMatrix matrix(NUM_TYPES);
+    matrix.SetRandomForce();
 
     vector<Particle*> addresses;
     vector<Particle> particles;
@@ -25,18 +29,22 @@ int main()
             int spawnY = GetRandomValue(0, HEIGHT);
             int spawnX = GetRandomValue(0, WIDTH);
 
-            particles.push_back(Particle( i, RADIUS, {(float)spawnX, (float)spawnY} )); 
+            particles.push_back(Particle( GetRandomValue(1, NUM_TYPES), RADIUS, {(float)spawnX, (float)spawnY} )); 
         }
         
     }
 
     while (!WindowShouldClose())
     {
+        if (IsKeyPressed(KEY_SPACE))
+        {
+            paused = !paused;
+        }
 
         float dt = GetFrameTime();
 
         if(!paused)
-        {
+        { 
             if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
             {
                 // escolhe quais particulas serao arrastadas
@@ -68,7 +76,7 @@ int main()
                 {
                     if (i == j) continue;
                         
-                    particles.at(i).ApplyGravity(particles.at(j), dt);
+                    particles.at(i).ApplyGravity(particles.at(j), dt, matrix);
                 }
             }
 
@@ -101,6 +109,8 @@ int main()
 
         GuiPanel(Rectangle{0, 0, 280, 180}, "Controles");
 
+        GuiPanel(Rectangle{(float)(WIDTH-280), 0, 280, 180}, "Matrix");
+
         GuiSlider(
             Rectangle{40, 160, 200, 20},
             "Elastic",
@@ -118,6 +128,8 @@ int main()
             0,
             100
         );
+
+        matrix.ViewMatrix();
 
         EndDrawing();
     }

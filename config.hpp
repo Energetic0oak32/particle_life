@@ -7,6 +7,8 @@ extern int WIDTH;
 extern int HEIGHT;
 extern float GRAVITY;
 extern float RESTITUTION;
+extern float WALLRESTITUTION;
+
 
 extern int NUM_TYPES;
 extern int NUM_PARTICLES;

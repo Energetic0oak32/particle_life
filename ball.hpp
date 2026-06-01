@@ -5,6 +5,8 @@
 
 #include <iostream>
 #include <raylib.h>
+#include "interaction_matrix.hpp"
+#include "config.hpp"
 
 class Particle
 {
@@ -31,7 +33,7 @@ class Particle
 
         void SetVelocity(Vector2 velocity);
         void SetPos(Vector2 pos);
-        void ApplyGravity(const Particle& target, float dt);
+        void ApplyGravity(const Particle& target, float dt, InteractionMatrix &p);
 };
 
 #endif

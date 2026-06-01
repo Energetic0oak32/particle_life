@@ -8,7 +8,34 @@ using namespace std;
 Particle::Particle(int type, float radius, Vector2 pos)
 {
     m_type = type;
-    m_color = BLACK;
+
+    switch(type) 
+    {
+        case 1:
+            m_color = PURPLE;
+            break;
+
+        case 2:
+            m_color = BLUE;
+            break;
+
+        case 3:
+            m_color = VIOLET;
+            break;
+
+        case 4:
+            m_color = GOLD;
+            break;
+
+        case 5:
+            m_color = BLACK;
+            break;
+
+        default:
+            m_color = BLACK;
+            break;
+    }
+
     m_radius = radius;
     m_pos = pos;
 
@@ -16,10 +43,13 @@ Particle::Particle(int type, float radius, Vector2 pos)
     m_velocity = {0.0f, 0.0f};
 }
 
-void Particle::ApplyGravity(const Particle& target, float dt) //temporario
+void Particle::ApplyGravity(const Particle& target, float dt, InteractionMatrix &p) //temporario
 {   // force = G * (m1 * m2) / distanceSquared
 
     pair<float, Vector2> temp = GetDistanceDir(*this, target);
+
+    int typeA = m_type;
+    int typeB = target.GetType();
 
     float distance = temp.first;
     Vector2 direction = temp.second;
@@ -31,9 +61,11 @@ void Particle::ApplyGravity(const Particle& target, float dt) //temporario
     
     float softening = 20.0f;
 
+    float localGravity = GRAVITY * p.GetForce(typeA, typeB);
+
     float distanceSquared = distance * distance + softening * softening;
 
-    float force = GRAVITY * (m1 * m2) / distanceSquared;
+    float force = localGravity * (m1 * m2) / distanceSquared;
 
     float acceleration = force / m1;
 
@@ -55,34 +87,32 @@ void Particle::Draw() const
 
 void Particle::ResolveWallCollision()
 {
-    float bounce = 1.0f; //o quao elastica eh a colisao, 0 perdendo toda a energia
-
     // Parede esquerda
-    if(m_pos.x - m_radius < 0)
+    if (m_pos.x - m_radius < 0)
     {
         m_pos.x = m_radius;
-        m_velocity.x *= -bounce;
+        m_velocity.x *= -WALLRESTITUTION;
     }
 
     // Parede direita
-    if(m_pos.x + m_radius > WIDTH)
+    if (m_pos.x + m_radius > WIDTH)
     {
         m_pos.x = WIDTH - m_radius;
-        m_velocity.x *= -bounce;
+        m_velocity.x *= -WALLRESTITUTION;
     }
 
     // Parede de cima
     if (m_pos.y - m_radius < 0)
     {
         m_pos.y = m_radius;
-        m_velocity.y *= -bounce;
+        m_velocity.y *= -WALLRESTITUTION;
     }
 
     // Parede de baixo
     if (m_pos.y + m_radius > HEIGHT)
     {
         m_pos.y = HEIGHT - m_radius;
-        m_velocity.y *= -bounce;
+        m_velocity.y *= -WALLRESTITUTION;
     }
 }
 

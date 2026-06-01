@@ -4,8 +4,9 @@ float MOUSE_RADIUS = 50;
 
 int WIDTH = 1000;
 int HEIGHT = 700;
-float GRAVITY = 500.0f;
+float GRAVITY = 1500.0f;
 float RESTITUTION = 0.8f;
+float WALLRESTITUTION = 1.0f;
 
 int NUM_TYPES = 5;
 int NUM_PARTICLES = 500;
